@@ -1,0 +1,11 @@
+# จัดหมวด Release Notes อัตโนมัติตาม Label
+changelog:
+  categories:
+    - title: ฟีเจอร์ใหม่
+      labels: ["type: story", "type: task"]
+    - title: แก้บั๊ก
+      labels: ["type: bug"]
+    - title: อัปเดต dependency
+      labels: ["dependencies"]
+    - title: อื่น ๆ
+      labels: ["*"]
