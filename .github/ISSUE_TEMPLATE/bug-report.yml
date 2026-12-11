@@ -1,20 +1,20 @@
 name: Bug report
-description: Something is not working as expected
+description: แจ้งปัญหาที่ระบบทำงานไม่ตรงกับที่ควรเป็น
 title: "Bug: "
 labels: ["type: bug"]
 body:
   - type: textarea
     id: steps
-    attributes: { label: Steps to reproduce, value: "1.\n2.\n3." }
+    attributes: { label: "ขั้นตอนที่ทำให้เกิดปัญหา", value: "1.\n2.\n3." }
     validations: { required: true }
   - type: textarea
     id: expected
-    attributes: { label: Expected result }
+    attributes: { label: "ผลที่ควรเป็น" }
     validations: { required: true }
   - type: textarea
     id: actual
-    attributes: { label: Actual result }
+    attributes: { label: "ผลที่เกิดขึ้นจริง" }
     validations: { required: true }
   - type: input
     id: env
-    attributes: { label: Environment, placeholder: "staging, iPhone 15, Safari" }
+    attributes: { label: "สภาพแวดล้อม", placeholder: "เช่น staging, iPhone 15, Safari" }

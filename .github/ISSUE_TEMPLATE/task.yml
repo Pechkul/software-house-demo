@@ -1,12 +1,12 @@
 name: Task
-description: A technical task, usually a sub-issue of a user story
+description: งานเชิงเทคนิค มักเป็นงานย่อยของ User story
 title: "Task: "
 labels: ["type: task"]
 body:
   - type: textarea
     id: what
-    attributes: { label: What needs to be done }
+    attributes: { label: "สิ่งที่ต้องทำ" }
     validations: { required: true }
   - type: input
     id: parent
-    attributes: { label: Parent story, placeholder: "#12" }
+    attributes: { label: "Story หลัก", placeholder: "#12" }

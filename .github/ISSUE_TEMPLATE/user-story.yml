@@ -1,25 +1,25 @@
 name: User story
-description: A feature described from the user's point of view
+description: ความต้องการที่เขียนจากมุมมองของผู้ใช้
 title: "US: "
 labels: ["type: story"]
 body:
   - type: input
     id: who
-    attributes: { label: As a, placeholder: "potential client looking for a web developer" }
+    attributes: { label: "As a (ผู้ใช้คือใคร)", placeholder: "เช่น ลูกค้าที่กำลังหาทีมพัฒนาเว็บ" }
     validations: { required: true }
   - type: input
     id: what
-    attributes: { label: I want, placeholder: "to filter the portfolio by service type" }
+    attributes: { label: "I want (อยากทำอะไร)", placeholder: "เช่น กรองผลงานตามประเภทบริการ" }
     validations: { required: true }
   - type: input
     id: why
-    attributes: { label: So that, placeholder: "I can judge whether the company fits my project" }
+    attributes: { label: "So that (เพื่อให้ได้อะไร)", placeholder: "เช่น ประเมินได้ว่าบริษัทเหมาะกับงานของฉันไหม" }
     validations: { required: true }
   - type: textarea
     id: acceptance
     attributes:
-      label: Acceptance criteria
-      description: Use Given / When / Then
+      label: "Acceptance criteria (เกณฑ์ตรวจรับ)"
+      description: เขียนแบบ Given / When / Then
       value: |
         - Given ...
           When ...
@@ -27,4 +27,4 @@ body:
     validations: { required: true }
   - type: dropdown
     id: size
-    attributes: { label: Size, options: [XS, S, M, L, XL] }
+    attributes: { label: "Size (ขนาดงาน)", options: [XS, S, M, L, XL] }
