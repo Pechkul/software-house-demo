@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,19 @@
   <main>
     <h1>Teakwood Software</h1>
     <p>We build e-commerce websites and web applications. Our new website is coming soon.</p>
+
+    <section id="portfolio">
+      <h2>ผลงานของเรา</h2>
+      <div class="filters" role="group" aria-label="กรองตามประเภทบริการ">
+        <button data-category="all" aria-pressed="true">ทั้งหมด</button>
+        <button data-category="ecommerce">อีคอมเมิร์ซ</button>
+        <button data-category="webapp">เว็บแอปพลิเคชัน</button>
+        <button data-category="corporate">เว็บไซต์องค์กร</button>
+      </div>
+      <ul id="project-list"></ul>
+      <p id="empty-state" hidden>ยังไม่มีผลงานในหมวดนี้ <button data-category="all">ดูผลงานทั้งหมด</button></p>
+    </section>
   </main>
+  <script type="module" src="js/portfolio.js"></script>
 </body>
 </html>
