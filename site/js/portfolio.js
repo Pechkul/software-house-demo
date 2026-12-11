@@ -11,7 +11,7 @@ const empty = document.querySelector("#empty-state");
 
 function render(category) {
   const items = filterProjects(projects, category);
-  list.innerHTML = items.map((p) => `<li>${p.name}</li>`).join("");
+  list.replaceChildren(...items.map((p) => Object.assign(document.createElement("li"), { textContent: p.name })));
   empty.hidden = items.length > 0;
   document.querySelectorAll(".filters button").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.category === category)));
