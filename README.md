@@ -1,23 +1,23 @@
-# Teakwood Software — Corporate Website
+# Teakwood Software — เว็บไซต์องค์กร
 
-> Demo project for the **GitHub End-to-End** series. Teakwood Software is a fictional small software house building its own corporate website. All names and data are fictional.
+> โปรเจกต์จำลองสำหรับซีรีส์ **GitHub End-to-End** Teakwood Software เป็นบริษัท Software House ขนาดเล็กสมมติ ที่สร้างเว็บไซต์องค์กรของตัวเอง ชื่อและข้อมูลทั้งหมดเป็นเรื่องสมมติ
 
-## Stack
-- Static website (HTML + CSS)
-- Docker (nginx) for local preview
-- CI with GitHub Actions
+## เทคโนโลยีที่ใช้
+- เว็บไซต์แบบ Static (HTML + CSS)
+- Docker (nginx) สำหรับเปิดดูบนเครื่อง
+- CI ด้วย GitHub Actions
 
-## Getting started
+## เริ่มต้นใช้งาน
 ```bash
 docker build -t corporate-website .
 docker run --rm -p 8080:80 corporate-website
 ```
-Open http://localhost:8080
+เปิด http://localhost:8080
 
-> This repository is a teaching demo. Nothing here is deployed to a real server.
+> repo นี้ใช้เพื่อการสอนเท่านั้น ไม่มีการ deploy ขึ้นเซิร์ฟเวอร์จริง
 
-## Project docs
-- [Team and roles](docs/team.md)
-- [Architecture overview](docs/architecture.md)
+## เอกสารของโปรเจกต์
+- [ทีมและบทบาท](docs/team.md)
+- [ภาพรวมสถาปัตยกรรม](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
-- [Contributing](CONTRIBUTING.md)
+- [แนวทางการร่วมพัฒนา](CONTRIBUTING.md)
