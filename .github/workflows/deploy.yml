@@ -1,0 +1,27 @@
+# ตัวอย่างลำดับการ deploy ในระดับแนวคิด: ไม่ได้ส่งไปเซิร์ฟเวอร์จริง
+name: Deploy
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  staging:
+    name: Deploy to staging
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.example.com
+    steps:
+      - run: echo "Deploy ghcr.io/${{ github.repository }}:${{ github.event.release.tag_name || 'latest' }} to staging"
+
+  production:
+    name: Deploy to production
+    runs-on: ubuntu-latest
+    needs: staging
+    environment:
+      name: production
+      url: https://www.example.com
+    steps:
+      - run: echo "Deploy ghcr.io/${{ github.repository }}:${{ github.event.release.tag_name || 'latest' }} to production"
