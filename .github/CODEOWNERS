@@ -1,3 +1,10 @@
 # Each path is owned by the team responsible for that EA layer.
-# Team handles (e.g. @Pechkul/frontend) are added in the Collaboration episode.
-*       @ginuwine72
+# Owners are requested for review automatically when a pull request touches their files.
+
+*                       @Pechkul/architecture
+/site/                  @Pechkul/frontend
+/site/*.html            @Pechkul/frontend @Pechkul/backend
+/docs/                  @Pechkul/architecture
+/Dockerfile             @Pechkul/devops
+/.github/workflows/     @Pechkul/devops
+/.github/dependabot.yml @Pechkul/devops
