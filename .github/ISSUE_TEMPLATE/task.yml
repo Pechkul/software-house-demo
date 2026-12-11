@@ -1,0 +1,12 @@
+name: Task
+description: A technical task, usually a sub-issue of a user story
+title: "Task: "
+labels: ["type: task"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What needs to be done }
+    validations: { required: true }
+  - type: input
+    id: parent
+    attributes: { label: Parent story, placeholder: "#12" }

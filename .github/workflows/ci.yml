@@ -1,0 +1,12 @@
+# Placeholder: the full CI workflow is built in the GitHub Actions episode.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "CI will lint and test the app in Docker here."

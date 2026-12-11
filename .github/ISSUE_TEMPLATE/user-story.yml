@@ -1,0 +1,30 @@
+name: User story
+description: A feature described from the user's point of view
+title: "US: "
+labels: ["type: story"]
+body:
+  - type: input
+    id: who
+    attributes: { label: As a, placeholder: "potential client looking for a web developer" }
+    validations: { required: true }
+  - type: input
+    id: what
+    attributes: { label: I want, placeholder: "to filter the portfolio by service type" }
+    validations: { required: true }
+  - type: input
+    id: why
+    attributes: { label: So that, placeholder: "I can judge whether the company fits my project" }
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Use Given / When / Then
+      value: |
+        - Given ...
+          When ...
+          Then ...
+    validations: { required: true }
+  - type: dropdown
+    id: size
+    attributes: { label: Size, options: [XS, S, M, L, XL] }
