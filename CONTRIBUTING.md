@@ -1,15 +1,15 @@
-# Contributing
+# แนวทางการร่วมพัฒนา
 
-## Workflow (GitHub Flow)
-1. Pick an issue from the current iteration on the project board and assign yourself.
-2. Create a branch from the issue: `feat/12-portfolio-filter`, `fix/41-double-submit`.
-3. Commit with [Conventional Commits](https://www.conventionalcommits.org/): `feat(portfolio): add service filter`.
-4. Open a pull request using the template and link the issue with `Closes #12`.
-5. At least one review from the code owners and a green CI are required before merge.
-6. Use **Squash and merge**.
+## ขั้นตอนการทำงาน (GitHub Flow)
+1. เลือก issue จาก Sprint ปัจจุบันบน Project board แล้ว assign ให้ตัวเอง
+2. สร้าง branch จากหน้า issue เช่น `feat/12-portfolio-filter`, `fix/23-double-submit`
+3. เขียน commit ตาม [Conventional Commits](https://www.conventionalcommits.org/) เช่น `feat(portfolio): add service filter`
+4. เปิด Pull Request ด้วย template และผูก issue ด้วย `Closes #12`
+5. ต้องมี review จาก Code Owners อย่างน้อย 1 คน และ CI ผ่านทั้งหมดก่อน merge
+6. merge ด้วย **Squash and merge**
 
-## Definition of Done
-- Acceptance criteria in the issue are met
-- Tests added or updated, CI passes
-- Docs updated when behaviour changes
-- Deployed to staging and checked by the Product Owner
+## เกณฑ์งานเสร็จ (Definition of Done)
+- ผ่าน Acceptance criteria ใน issue
+- เพิ่มหรือแก้ไขเทสต์ และ CI ผ่าน
+- อัปเดตเอกสารเมื่อพฤติกรรมของระบบเปลี่ยน
+- ขึ้น staging แล้ว Product Owner ตรวจรับ

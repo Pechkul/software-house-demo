@@ -1,5 +1,5 @@
-# Security Policy
+# นโยบายความปลอดภัย
 
-Please do not open public issues for security problems.
-Report them privately through **Security > Report a vulnerability** on this repository.
-We aim to reply within 3 working days.
+กรุณาอย่าเปิด issue สาธารณะสำหรับปัญหาด้านความปลอดภัย
+ให้รายงานแบบส่วนตัวผ่าน **Security > Report a vulnerability** ของ repo นี้
+ทีมจะตอบกลับภายใน 3 วันทำการ

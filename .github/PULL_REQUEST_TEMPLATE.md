@@ -1,13 +1,13 @@
-## What does this PR do?
+## PR นี้ทำอะไร
 
-## Related issue
+## Issue ที่เกี่ยวข้อง
 Closes #
 
-## How to test
+## วิธีทดสอบ
 1.
 
 ## Checklist
-- [ ] Acceptance criteria met
-- [ ] Tests added or updated
-- [ ] Docs updated (if needed)
-- [ ] Screenshots attached for UI changes
+- [ ] ผ่าน Acceptance criteria
+- [ ] เพิ่มหรือแก้ไขเทสต์แล้ว
+- [ ] อัปเดตเอกสาร (ถ้ามี)
+- [ ] แนบภาพหน้าจอเมื่อแก้ UI
