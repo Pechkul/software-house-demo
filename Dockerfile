@@ -1,2 +1,2 @@
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 COPY site/ /usr/share/nginx/html/
