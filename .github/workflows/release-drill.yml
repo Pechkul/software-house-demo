@@ -1,0 +1,101 @@
+# ซ้อมเส้นทางส่งมอบบนเครื่องของ runner: สร้าง image พร้อมหลักฐาน, deploy, health check และ rollback
+# ไม่ push ขึ้น GHCR และไม่แตะ environment จริง
+name: Release drill
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Dockerfile
+      - scripts/**
+      - site/healthz
+      - .github/workflows/release-drill.yml
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: localhost:5000/corporate-website
+  URL: http://localhost:8080/healthz
+
+jobs:
+  drill:
+    name: Deploy and roll back
+    # PR จาก Dependabot ได้ token แบบอ่านอย่างเดียว จึงลงนามหลักฐานไม่ได้
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    services:
+      registry:
+        image: registry:3
+        ports: ["5000:5000"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+        with:
+          driver-opts: network=host
+
+      - name: Build 1.1.0 (amd64 + arm64, SBOM)
+        id: good
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          sbom: true
+          tags: ${{ env.IMAGE }}:1.1.0
+
+      - name: Attest 1.1.0
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.good.outputs.digest }}
+
+      - name: Build 1.1.1 (จงใจให้พัง ไม่มี /healthz)
+        run: |
+          printf 'FROM %s:1.1.0\nRUN rm /usr/share/nginx/html/healthz\n' "$IMAGE" > /tmp/Dockerfile.bad
+          docker build --quiet --tag "$IMAGE:1.1.1" --file /tmp/Dockerfile.bad /tmp
+          docker push --quiet "$IMAGE:1.1.1"
+
+      - name: Verify provenance of 1.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh attestation verify "oci://$IMAGE:1.1.0" --repo "$GITHUB_REPOSITORY"
+
+      - name: 1.1.1 ไม่มีหลักฐาน ต้องตรวจไม่ผ่าน
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh attestation verify "oci://$IMAGE:1.1.1" --repo "$GITHUB_REPOSITORY"; then
+            echo "::error::image ที่ไม่มีหลักฐานไม่ควรผ่าน"; exit 1
+          fi
+
+      - name: Deploy 1.1.0
+        run: |
+          ./scripts/deploy.sh production 1.1.0
+          ./scripts/health-check.sh "$URL"
+
+      - name: Deploy 1.1.1
+        id: deploy
+        continue-on-error: true
+        run: |
+          ./scripts/deploy.sh production 1.1.1
+          ./scripts/health-check.sh "$URL" 3 2
+
+      - name: Roll back on failure
+        if: steps.deploy.outcome == 'failure'
+        run: |
+          start=$SECONDS
+          ./scripts/deploy.sh production 1.1.0
+          ./scripts/health-check.sh "$URL"
+          echo "rollback กลับเป็น 1.1.0 ใน $((SECONDS - start)) วินาที" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: ยืนยันว่าเคยพังและกลับมาแล้ว
+        run: |
+          test "${{ steps.deploy.outcome }}" = failure
+          docker inspect web-production --format '{{.Config.Image}}' | grep -x "$IMAGE:1.1.0"

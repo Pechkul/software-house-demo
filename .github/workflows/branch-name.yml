@@ -1,0 +1,24 @@
+# ตรวจชื่อ branch ให้ตรงกับรูปแบบใน CONTRIBUTING.md
+name: Branch name
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  branch-name:
+    name: Branch name
+    # branch ของ Dependabot มีรูปแบบชื่อของตัวเอง
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          pattern='^(feat|fix|docs|test|ci|refactor|chore)/[0-9]+-[a-z0-9-]+$'
+          if [[ ! "$BRANCH" =~ $pattern ]]; then
+            echo "::error::ชื่อ branch ต้องเป็น ประเภท/เลข-Issue-คำอธิบาย เช่น feat/12-portfolio-filter"
+            exit 1
+          fi
