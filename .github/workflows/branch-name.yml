@@ -1,0 +1,15 @@
+name: Branch name
+on: pull_request
+jobs:
+  branch-name:
+    name: Branch name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if ! echo "$BRANCH" | grep -Eq '^(feat|fix|docs|ci|refactor|test|chore)/[0-9]+-[a-z0-9-]+$'; then
+            echo "ชื่อ branch ต้องเป็นรูปแบบ ประเภท/เลข-Issue-คำอธิบาย"
+            exit 1
+          fi
